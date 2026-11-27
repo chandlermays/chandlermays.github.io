@@ -52,6 +52,8 @@
 		
 		    
 		
+		    
+		
 		
 		    
 		        <li><a href="https://chandlermays.github.io/1-projects.html">See My Work</a></li>
@@ -65,6 +67,8 @@
 		
 		    
 		        <li><a href="https://chandlermays.github.io/all_posts.html">All posts</a></li>
+		    
+		
 		    
 		
 		    
@@ -89,8 +93,38 @@
 			<h1>PolyQuest</h1>
 		</header>
 		<span class="image main"><img src="/assets/images/pic08.jpg" alt="" /></span>
-		<p>PolyQuest is a solo-developed RPG built in Unity (URP) with C#. 
-Your full project description goes here.</p>
+		<!-- Replace pic08.jpg above with a gameplay screenshot, and add a GIF below if you have one -->
+
+<p><strong>Unity 6 · C# · Solo developer · Targeting Steam</strong></p>
+
+<p>PolyQuest is a 3D action RPG I’m building on my own, from systems and gameplay to the design document and world lore. The player arrives in the Caledon Basin carrying a relic meant for an old captain of a disbanded Order, gets pulled into a conflict with a bandit faction called The Rust, and uncovers an ancient power buried in the Hollowforge. One rule guides the design: <strong>every mechanic should serve the story.</strong></p>
+
+<ul class="actions">
+	<li><a href="https://github.com/chandlermays/PolyQuest" class="button">View on GitHub</a></li>
+</ul>
+
+<h2 id="what-i-built">What I built</h2>
+
+<ul>
+  <li><strong>Branching dialogue:</strong> ScriptableObject node graphs with player choices, conditions, triggered events, a persistent dialogue history, and a close-up dialogue camera.</li>
+  <li><strong>Quests:</strong> unordered objectives with prerequisites, dialogue-gated turn-ins, and objectives that read world state (a cleared camp stays cleared), with rewards paid in the same step that completes the quest.</li>
+  <li><strong>Progression:</strong> levels driven by a growth-curve table, and attribute points that only take effect once the player confirms them.</li>
+  <li><strong>Economy:</strong> a wallet, shops with configurable stock, and weighted enemy loot tables using a seeded XorShift128+ generator.</li>
+  <li><strong>Combat and abilities:</strong> melee and ranged weapons, projectiles, factions, targeted and ground-placed abilities, and cooldowns that persist through saves.</li>
+  <li><strong>Saving:</strong> atomic writes, <code class="language-plaintext highlighter-rouge">.bak</code> backups with fallback on load, a separate autosave slot, and isolated restores so one bad record can never break a save.</li>
+</ul>
+
+<h2 id="testing-first">Testing first</h2>
+
+<p>Before adding new features, I stopped and wrote a test suite for the whole codebase: <strong>487 tests</strong> across Edit Mode (pure logic) and Play Mode (scenes, prefabs, save/load round trips, dialogue UI, combat).</p>
+
+<p>The rule: a failing test has to mean a real bug a player could hit. I committed the bug-exposing tests red first, so the project history shows each bug being found before the commit that fixed it. That pass turned up and fixed problems in saving, quests, inventory, loot, progression and more.</p>
+
+<h2 id="whats-next">What’s next</h2>
+
+<p>The next milestone is a combat redesign, moving from click-to-move to a third-person action style: WASD movement, a dodge roll with an endurance bar, Tab or click targeting, and fighting on the move. After that comes an expanded Caledon Basin and a playable demo.</p>
+
+<p>Development updates are posted on my <a href="https://www.linkedin.com/in/chandler-mays-40385516b/">LinkedIn dev log</a>.</p>
 
 	</div>
 </section>
