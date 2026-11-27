@@ -1,11 +1,39 @@
 ---
 layout: post
 title: PolyQuest
-description: A pre-alpha RPG built in Unity
+description: A narrative-first action RPG in Unity
 image: assets/images/pic08.jpg
 nav-menu: false
 show_tile: false
 ---
 
-PolyQuest is a solo-developed RPG built in Unity (URP) with C#. 
-Your full project description goes here.
+<!-- Replace pic08.jpg above with a gameplay screenshot, and add a GIF below if you have one -->
+
+**Unity 6 · C# · Solo developer · Targeting Steam**
+
+PolyQuest is a 3D action RPG I'm building on my own, from systems and gameplay to the design document and world lore. The player arrives in the Caledon Basin carrying a relic meant for an old captain of a disbanded Order, gets pulled into a conflict with a bandit faction called The Rust, and uncovers an ancient power buried in the Hollowforge. One rule guides the design: **every mechanic should serve the story.**
+
+<ul class="actions">
+	<li><a href="https://github.com/chandlermays/PolyQuest" class="button">View on GitHub</a></li>
+</ul>
+
+## What I built
+
+- **Branching dialogue:** ScriptableObject node graphs with player choices, conditions, triggered events, a persistent dialogue history, and a close-up dialogue camera.
+- **Quests:** unordered objectives with prerequisites, dialogue-gated turn-ins, and objectives that read world state (a cleared camp stays cleared), with rewards paid in the same step that completes the quest.
+- **Progression:** levels driven by a growth-curve table, and attribute points that only take effect once the player confirms them.
+- **Economy:** a wallet, shops with configurable stock, and weighted enemy loot tables using a seeded XorShift128+ generator.
+- **Combat and abilities:** melee and ranged weapons, projectiles, factions, targeted and ground-placed abilities, and cooldowns that persist through saves.
+- **Saving:** atomic writes, `.bak` backups with fallback on load, a separate autosave slot, and isolated restores so one bad record can never break a save.
+
+## Testing first
+
+Before adding new features, I stopped and wrote a test suite for the whole codebase: **487 tests** across Edit Mode (pure logic) and Play Mode (scenes, prefabs, save/load round trips, dialogue UI, combat).
+
+The rule: a failing test has to mean a real bug a player could hit. I committed the bug-exposing tests red first, so the project history shows each bug being found before the commit that fixed it. That pass turned up and fixed problems in saving, quests, inventory, loot, progression and more.
+
+## What's next
+
+The next milestone is a combat redesign, moving from click-to-move to a third-person action style: WASD movement, a dodge roll with an endurance bar, Tab or click targeting, and fighting on the move. After that comes an expanded Caledon Basin and a playable demo.
+
+Development updates are posted on my [LinkedIn dev log](https://www.linkedin.com/in/chandler-mays-40385516b/).

@@ -15,7 +15,7 @@ nav-menu: true
 		<header class="major">
 			<h2>What I've Been Building</h2>
 		</header>
-		<p>A collection of personal and collaborative projects focused on gameplay systems and mechanics.</p>
+		<p>Engines, gameplay systems, and the tools and tests that hold them together.</p>
 	</div>
 </section>
 
@@ -32,7 +32,7 @@ nav-menu: true
 					<h3>PolyQuest</h3>
 				</header>
 				<!-- XX Description Goes Here XX -->
-				<p>a really cool description goes here</p>
+				<p>A narrative-first action RPG in Unity, built solo and headed for Steam. Branching dialogue, quests, progression, a data-driven economy, and fault-tolerant saving, all backed by nearly 500 automated tests.</p>
 				<ul class="actions">
 					<li><a href="project-polyquest.html" class="button">Learn More</a></li>
 				</ul>
@@ -57,7 +57,7 @@ nav-menu: true
 	</div>
 </section>
 	<section>
-		<a href="#" class="image">
+		<a href="project-caledon.html" class="image">
 			<!-- XX Image File For This Project Goes Here XX -->
 			<img src="{% link assets/images/cpp-icon.jpg %}" alt="" data-position="25% 25%" />
 		</a>
@@ -66,9 +66,9 @@ nav-menu: true
 				<header class="major">
 					<h3>Caledon Engine</h3>
 				</header>
-				<p>A custom C++ game engine exploring engine architecture through interchangeable SDL and SFML backends, demonstrating abstraction, modular design, and reusable gameplay systems.</p>
+				<p>A custom 2D engine written from scratch in C++20: its own rigid-body physics solver, runtime-loaded game modules, and a Unity-style editor in progress.</p>
 				<ul class="actions">
-					<li><a href="#" class="button">Learn More</a></li>
+					<li><a href="project-caledon.html" class="button">Learn More</a></li>
 				</ul>
 			</div>
 		</div>
