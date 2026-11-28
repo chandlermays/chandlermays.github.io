@@ -3,6 +3,7 @@ layout: post
 title: "Caledon Milestone 2: Rendering"
 description: "A singleton-free subsystem architecture and a pass-based rendering pipeline."
 project: Caledon
+image: assets/images/caledon-milestone-2-rendering.jpg
 ---
 
 <!-- Video: upload your clip to assets/videos/ and uncomment:
