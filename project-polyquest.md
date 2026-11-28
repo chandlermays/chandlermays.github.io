@@ -28,9 +28,9 @@ PolyQuest is a 3D action RPG I'm building on my own, from systems and gameplay t
 
 ## Testing first
 
-Before adding new features, I stopped and wrote a test suite for the whole codebase: **487 tests** across Edit Mode (pure logic) and Play Mode (scenes, prefabs, save/load round trips, dialogue UI, combat).
+Before adding new features, I stopped and wrote a test suite for the whole codebase: **733 tests**, 455 in Edit Mode (pure logic) and 278 in Play Mode (scenes, prefabs, save/load round trips, dialogue UI, combat).
 
-The rule: a failing test has to mean a real bug a player could hit. I committed the bug-exposing tests red first, so the project history shows each bug being found before the commit that fixed it. That pass turned up and fixed problems in saving, quests, inventory, loot, progression and more.
+The rule: a failing test has to mean a real bug a player could hit. I committed the bug-exposing tests red first, so the project history shows each bug being found before the commit that fixed it. The suite found 64 issues across saving, quests, inventory, loot, progression and more, and 60 are now fixed. The rest are combat issues I'm leaving for the redesign.
 
 ## What's next
 
