@@ -41,3 +41,16 @@ A built-in sandbox shows it working: top-down movement against walls, gravity, b
 The current milestone is the editor: a Dear ImGui interface modeled on Unity's, with a Project Hub, Hierarchy, Inspector, Project and Viewport panels, Play/Stop inside the editor, and scenes saved as JSON. After that, the first game built on Caledon is a PacMan-style game.
 
 Each milestone is written up in my [LinkedIn dev log](https://www.linkedin.com/in/chandler-mays-40385516b/).
+
+## Dev Log
+
+{% assign entries = site.posts | where: "project", "Caledon" %}
+{% if entries.size > 0 %}
+<ul>
+{% for post in entries %}
+	<li><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a> · <em>{{ post.date | date: "%B %-d, %Y" }}</em></li>
+{% endfor %}
+</ul>
+{% else %}
+<p>Milestone posts coming soon.</p>
+{% endif %}

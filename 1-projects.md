@@ -1,7 +1,7 @@
 ---
 title: See My Work
 layout: landing
-description: 'View My Projects'
+description: 'Engines, gameplay systems, and the games built on them'
 image: assets/images/viewmyprojects.jpg
 nav-menu: true
 ---

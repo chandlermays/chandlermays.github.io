@@ -37,3 +37,16 @@ The rule: a failing test has to mean a real bug a player could hit. I committed 
 The next milestone is a combat redesign, moving from click-to-move to a third-person action style: WASD movement, a dodge roll with an endurance bar, Tab or click targeting, and fighting on the move. After that comes an expanded Caledon Basin and a playable demo.
 
 Development updates are posted on my [LinkedIn dev log](https://www.linkedin.com/in/chandler-mays-40385516b/).
+
+## Dev Log
+
+{% assign entries = site.posts | where: "project", "PolyQuest" %}
+{% if entries.size > 0 %}
+<ul>
+{% for post in entries %}
+	<li><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a> · <em>{{ post.date | date: "%B %-d, %Y" }}</em></li>
+{% endfor %}
+</ul>
+{% else %}
+<p>Milestone posts coming soon.</p>
+{% endif %}
