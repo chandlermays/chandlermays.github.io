@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<!--
+	Forty by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+
+<head>
+	<title>Rebuilding CaledonEngine: Starting Over, Building It Better | Chandler Mays</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<!--[if lte IE 8]><script src="/assets/js/ie/html5shiv.js"></script><![endif]-->
+	<link rel="stylesheet" href="/assets/css/main.css" />
+	<!--[if lte IE 9]><link rel="stylesheet" href="/assets/css/ie9.css" /><![endif]-->
+	<!--[if lte IE 8]><link rel="stylesheet" href="/assets/css/ie8.css" /><![endif]-->
+</head>
+
+
+<body>
+
+    <!-- Wrapper -->
+<div id="wrapper">
+
+<!-- Header -->
+<header id="header">
+	<a href="https://chandlermays.github.io//" class="logo"><strong>Chandler Mays</strong> <span>Gameplay Programmer</span></a>
+	<nav>
+		<a href="#menu">Menu</a>
+	</nav>
+</header>
+
+<!-- Menu -->
+<nav id="menu">
+	<ul class="links">
+        
+		    
+		
+		    
+		
+		    
+		
+		    
+		
+		    
+		        <li><a href="https://chandlermays.github.io//">Home</a></li>
+	    	
+		
+		    
+		
+		    
+		
+		    
+		
+		    
+		
+		
+		    
+		        <li><a href="https://chandlermays.github.io/1-projects.html">See My Work</a></li>
+		    
+		
+		    
+		        <li><a href="https://chandlermays.github.io/2-aboutme.html">About Me</a></li>
+		    
+		
+		    
+		
+		    
+		        <li><a href="https://chandlermays.github.io/devlog.html">All posts</a></li>
+		    
+		
+		    
+		
+		    
+		
+		    
+		
+		    
+		
+	</ul>
+	<ul class="actions vertical">
+		<li><a href="#" class="button special fit">See Projects</a></li>
+	</ul>
+</nav>
+ 
+    
+    
+<!-- Main -->
+<div id="main" class="alt">
+
+<!-- One -->
+<section id="one">
+	<div class="inner">
+		<header class="major">
+			<h1>Rebuilding CaledonEngine: Starting Over, Building It Better</h1>
+		</header>
+		
+		<p>I’m rebuilding my game engine from scratch, and this time, I’m taking the slow road on purpose. It didn’t start with some grand architectural vision. It started with a messy branch.</p>
+
+<p>While working on component registration, I caught myself writing branching logic to choose between <code class="language-plaintext highlighter-rouge">xmlCreator</code> and <code class="language-plaintext highlighter-rouge">defaultCreator</code>. That was a symptom of a much bigger problem: once CaledonEditor entered development, the original purpose of my Game project had fundamentally changed. The legacy architecture was bending under requirements it was never designed to support.</p>
+
+<p>Rather than keep patching the cracks, I decided to start over and build the foundation properly.</p>
+
+<p>Caledon is a modular C++20 game engine for Windows, organized around clear separation of concerns:</p>
+
+<ul>
+  <li><strong>CaledonEngine:</strong> a static library containing the engine’s core systems</li>
+  <li><strong>CaledonEditor:</strong> the editor workspace and development tools</li>
+  <li><strong>PacMan:</strong> a standalone game executable</li>
+  <li><strong>PacManModule:</strong> a hot-reloadable game DLL</li>
+</ul>
+
+<h2 id="milestone-1-complete">Milestone 1: Complete</h2>
+
+<p>One of my biggest priorities this time around was eliminating the tight coupling that plagued the previous architecture.</p>
+
+<p>I removed hidden singletons entirely. Because the engine is a static library, global state can create separate instances across DLL boundaries, leading to subtle and difficult-to-track issues. Instead, Caledon now follows <strong>Inversion of Control (IoC)</strong>. The host Application explicitly registers the systems it needs, and the engine provides an <code class="language-plaintext highlighter-rouge">EngineContext</code> for accessing those systems.</p>
+
+<p>No hidden dependencies. No relying on global state. Just explicit ownership and clear boundaries between systems.</p>
+
+<p><strong>What’s implemented so far:</strong></p>
+
+<ul>
+  <li>Engine lifecycle and frame loop</li>
+  <li>Logging subsystem</li>
+  <li>SDL3 input subsystem, including event polling, action maps, and quit handling</li>
+</ul>
+
+<p><strong>What’s next:</strong></p>
+
+<ul>
+  <li>Window and renderer graphics subsystem</li>
+  <li>CaledonEditor’s ImGui workspace</li>
+</ul>
+
+<p>Milestone 1 is officially pushed to <a href="https://github.com/chandlermays/Caledon">GitHub</a>, and this is just the beginning.</p>
+
+<p>One of the most valuable lessons I’ve learned from this project is that sometimes the best way forward is to step back, recognize where the architecture went wrong, and be willing to rebuild with a better understanding of the problem.</p>
+
+<p>If you’ve ever scrapped your own work to build it the way you wish you’d done it from day one, you know the feeling.</p>
+
+	</div>
+</section>
+
+</div>
+
+    <!-- Contact -->
+<section id="contact">
+	<div class="inner">
+		<section>
+			<form action="https://formspree.io/chandler.mays.7@gmail.com" method="POST">
+				<div class="field half first">
+					<label for="name">Name</label>
+					<input type="text" name="name" id="name" />
+				</div>
+				<div class="field half">
+					<label for="email">Email</label>
+					<input type="text" name="_replyto" id="email" />
+				</div>
+				<div class="field">
+					<label for="message">Message</label>
+					<textarea name="message" id="message" rows="6"></textarea>
+				</div>
+				<ul class="actions">
+					<li><input type="submit" value="Send Message" class="special" /></li>
+					<li><input type="reset" value="Clear" /></li>
+				</ul>
+			</form>
+		</section>
+		<section class="split">
+			<section>
+				<div class="contact-method">
+					<span class="icon alt fa-envelope"></span>
+					<h3>Email</h3>
+					<a href="mailto:chandler.mays.7@gmail.com">chandler.mays.7@gmail.com</a>
+				</div>
+			</section>
+			<section>
+				<div class="contact-method">
+					<span class="icon alt fa-home"></span>
+					<h3>Address</h3>
+					<span>
+					
+					
+					    Dallas/Fort Worth,
+					
+					
+					    Texas 
+					
+					
+					
+					    United States of America
+					
+					</span>
+				</div>
+			</section>
+		</section>
+	</div>
+</section>
+
+<!-- Footer -->
+	<footer id="footer">
+		<div class="inner">
+			<ul class="icons">
+				
+					
+						<li>
+							<a href="https://github.com/chandlermays" class="icon alt fa-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+								<span class="label">GitHub</span>
+							</a>
+						</li>
+					
+				
+					
+				
+					
+				
+					
+				
+					
+						<li>
+							<a href="https://www.linkedin.com/in/chandler-mays-40385516b/" class="icon alt fa-linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+								<span class="label">LinkedIn</span>
+							</a>
+						</li>
+					
+				
+					
+				
+					
+				
+					
+				
+			</ul>
+			<ul class="copyright">
+				<li>&copy; Chandler Mays Gameplay Programmer</li>
+
+			</ul>
+		</div>
+	</footer>
+
+</div>
+
+<!-- Scripts -->
+	<script src="https://chandlermays.github.io/assets/js/jquery.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/jquery.scrolly.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/jquery.scrollex.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/skel.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/util.js"></script>
+	<!--[if lte IE 8]><script src="https://chandlermays.github.io/assets/js/ie/respond.min.js"></script><![endif]-->
+	<script src="https://chandlermays.github.io/assets/js/main.js"></script>
+
+
+</body>
+
+</html>
