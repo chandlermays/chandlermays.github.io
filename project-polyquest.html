@@ -120,9 +120,9 @@
 
 <h2 id="testing-first">Testing first</h2>
 
-<p>Before adding new features, I stopped and wrote a test suite for the whole codebase: <strong>487 tests</strong> across Edit Mode (pure logic) and Play Mode (scenes, prefabs, save/load round trips, dialogue UI, combat).</p>
+<p>Before adding new features, I stopped and wrote a test suite for the whole codebase: <strong>733 tests</strong>, 455 in Edit Mode (pure logic) and 278 in Play Mode (scenes, prefabs, save/load round trips, dialogue UI, combat).</p>
 
-<p>The rule: a failing test has to mean a real bug a player could hit. I committed the bug-exposing tests red first, so the project history shows each bug being found before the commit that fixed it. That pass turned up and fixed problems in saving, quests, inventory, loot, progression and more.</p>
+<p>The rule: a failing test has to mean a real bug a player could hit. I committed the bug-exposing tests red first, so the project history shows each bug being found before the commit that fixed it. The suite found 64 issues across saving, quests, inventory, loot, progression and more, and 60 are now fixed. The rest are combat issues I’m leaving for the redesign.</p>
 
 <h2 id="whats-next">What’s next</h2>
 
