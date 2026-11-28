@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!--
+	Forty by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+
+<head>
+	<title>PolyQuest Milestone 1: Testing the Foundation Before Building On It | Chandler Mays</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<!--[if lte IE 8]><script src="/assets/js/ie/html5shiv.js"></script><![endif]-->
+	<link rel="stylesheet" href="/assets/css/main.css" />
+	<!--[if lte IE 9]><link rel="stylesheet" href="/assets/css/ie9.css" /><![endif]-->
+	<!--[if lte IE 8]><link rel="stylesheet" href="/assets/css/ie8.css" /><![endif]-->
+</head>
+
+
+<body>
+
+    <!-- Wrapper -->
+<div id="wrapper">
+
+<!-- Header -->
+<header id="header">
+	<a href="https://chandlermays.github.io//" class="logo"><strong>Chandler Mays</strong> <span>Gameplay Programmer</span></a>
+	<nav>
+		<a href="#menu">Menu</a>
+	</nav>
+</header>
+
+<!-- Menu -->
+<nav id="menu">
+	<ul class="links">
+        
+		    
+		
+		    
+		
+		    
+		
+		    
+		
+		    
+		        <li><a href="https://chandlermays.github.io//">Home</a></li>
+	    	
+		
+		    
+		
+		    
+		
+		    
+		
+		    
+		
+		
+		    
+		        <li><a href="https://chandlermays.github.io/1-projects.html">See My Work</a></li>
+		    
+		
+		    
+		        <li><a href="https://chandlermays.github.io/2-aboutme.html">About Me</a></li>
+		    
+		
+		    
+		
+		    
+		        <li><a href="https://chandlermays.github.io/devlog.html">Dev Log</a></li>
+		    
+		
+		    
+		
+		    
+		
+		    
+		
+		    
+		
+	</ul>
+	<ul class="actions vertical">
+		<li><a href="#" class="button special fit">See Projects</a></li>
+	</ul>
+</nav>
+ 
+    
+    
+<!-- Main -->
+<div id="main" class="alt">
+
+<!-- One -->
+<section id="one">
+	<div class="inner">
+		<header class="major">
+			<h1>PolyQuest Milestone 1: Testing the Foundation Before Building On It</h1>
+		</header>
+		
+		<p>I’m developing two projects side by side: Caledon, my custom C++ game engine, and PolyQuest, my RPG in Unity. I plan to alternate between them by milestone: when I finish a milestone on one, I’ll switch to the other for its next one. Two weeks ago I posted Caledon’s latest milestone: Physics. Since then I’ve been back on PolyQuest, and this is Milestone 1 of my return.</p>
+
+<p>Before I redesign PolyQuest’s combat and expand its world, I wanted to be confident that what’s already there actually works. So this milestone added no new features. I wrote a test suite for the whole codebase and then fixed everything it found.</p>
+
+<h2 id="the-approach">The approach</h2>
+
+<p>I wrote 455 EditMode tests and 278 PlayMode tests. Every test asserts how the game should behave, not how it currently does. When a test failed, it meant a real bug or an edge case a player could hit. I committed the failing tests before fixing anything, so the project history shows what the tests caught. Then I worked through the issues one system at a time, from Abilities to Wallet: 64 in total.</p>
+
+<h2 id="decisions-that-came-out-of-it">Decisions that came out of it</h2>
+
+<ul>
+  <li><strong>Saving:</strong> saves write to a temporary file first and swap in only once the write is complete, and each save keeps a backup. A corrupt file is moved aside instead of overwritten. Automatic events write to their own autosave, so they never overwrite the player’s manual save.</li>
+  <li><strong>Progression:</strong> every row of the progression tables now comes from one exact growth curve. Before, each row was built from the previous rounded row, so rounding errors piled up. The max level is now simply the length of the table instead of a placeholder cap.</li>
+  <li><strong>Quests:</strong> objectives can read world flags (like a cleared bandit camp), so work done before accepting a quest still counts. Turn-ins can never be satisfied in advance.</li>
+  <li><strong>Conditions:</strong> if no system can answer a condition, it fails closed instead of quietly passing.</li>
+  <li><strong>Inventory and loot:</strong> a pickup that doesn’t fit stays in the world instead of disappearing, and loot can never drop a stack of zero.</li>
+</ul>
+
+<h2 id="where-it-stands">Where it stands</h2>
+
+<p>60 of the 64 issues are fixed. All 455 EditMode tests pass, and 276 of the 278 PlayMode tests pass. The remaining failures are combat and content issues I’m deliberately leaving for the redesign, since those systems are about to be rebuilt anyway.</p>
+
+<h2 id="coming-in-milestone-2">Coming in Milestone 2</h2>
+
+<p>The redesign: combat built around dodging and moving while fighting, and a larger Caledon Basin to explore. It can rely on a foundation that’s now tested.</p>
+
+<p>But first, it’s back to Caledon for its next milestone.</p>
+
+	</div>
+</section>
+
+</div>
+
+    <!-- Contact -->
+<section id="contact">
+	<div class="inner">
+		<section>
+			<form action="https://formspree.io/chandler.mays.7@gmail.com" method="POST">
+				<div class="field half first">
+					<label for="name">Name</label>
+					<input type="text" name="name" id="name" />
+				</div>
+				<div class="field half">
+					<label for="email">Email</label>
+					<input type="text" name="_replyto" id="email" />
+				</div>
+				<div class="field">
+					<label for="message">Message</label>
+					<textarea name="message" id="message" rows="6"></textarea>
+				</div>
+				<ul class="actions">
+					<li><input type="submit" value="Send Message" class="special" /></li>
+					<li><input type="reset" value="Clear" /></li>
+				</ul>
+			</form>
+		</section>
+		<section class="split">
+			<section>
+				<div class="contact-method">
+					<span class="icon alt fa-envelope"></span>
+					<h3>Email</h3>
+					<a href="mailto:chandler.mays.7@gmail.com">chandler.mays.7@gmail.com</a>
+				</div>
+			</section>
+			<section>
+				<div class="contact-method">
+					<span class="icon alt fa-home"></span>
+					<h3>Address</h3>
+					<span>
+					
+					
+					    Dallas/Fort Worth,
+					
+					
+					    Texas 
+					
+					
+					
+					    United States of America
+					
+					</span>
+				</div>
+			</section>
+		</section>
+	</div>
+</section>
+
+<!-- Footer -->
+	<footer id="footer">
+		<div class="inner">
+			<ul class="icons">
+				
+					
+						<li>
+							<a href="https://github.com/chandlermays" class="icon alt fa-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+								<span class="label">GitHub</span>
+							</a>
+						</li>
+					
+				
+					
+				
+					
+				
+					
+				
+					
+						<li>
+							<a href="https://www.linkedin.com/in/chandler-mays-40385516b/" class="icon alt fa-linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+								<span class="label">LinkedIn</span>
+							</a>
+						</li>
+					
+				
+					
+				
+					
+				
+					
+				
+			</ul>
+			<ul class="copyright">
+				<li>&copy; Chandler Mays Gameplay Programmer</li>
+
+			</ul>
+		</div>
+	</footer>
+
+</div>
+
+<!-- Scripts -->
+	<script src="https://chandlermays.github.io/assets/js/jquery.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/jquery.scrolly.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/jquery.scrollex.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/skel.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/util.js"></script>
+	<!--[if lte IE 8]><script src="https://chandlermays.github.io/assets/js/ie/respond.min.js"></script><![endif]-->
+	<script src="https://chandlermays.github.io/assets/js/main.js"></script>
+
+
+</body>
+
+</html>

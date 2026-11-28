@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!--
+	Forty by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+
+<head>
+	<title>Caledon Milestone 3: Runtime Game Modules | Chandler Mays</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<!--[if lte IE 8]><script src="/assets/js/ie/html5shiv.js"></script><![endif]-->
+	<link rel="stylesheet" href="/assets/css/main.css" />
+	<!--[if lte IE 9]><link rel="stylesheet" href="/assets/css/ie9.css" /><![endif]-->
+	<!--[if lte IE 8]><link rel="stylesheet" href="/assets/css/ie8.css" /><![endif]-->
+</head>
+
+
+<body>
+
+    <!-- Wrapper -->
+<div id="wrapper">
+
+<!-- Header -->
+<header id="header">
+	<a href="https://chandlermays.github.io//" class="logo"><strong>Chandler Mays</strong> <span>Gameplay Programmer</span></a>
+	<nav>
+		<a href="#menu">Menu</a>
+	</nav>
+</header>
+
+<!-- Menu -->
+<nav id="menu">
+	<ul class="links">
+        
+		    
+		
+		    
+		
+		    
+		
+		    
+		
+		    
+		        <li><a href="https://chandlermays.github.io//">Home</a></li>
+	    	
+		
+		    
+		
+		    
+		
+		    
+		
+		    
+		
+		
+		    
+		        <li><a href="https://chandlermays.github.io/1-projects.html">See My Work</a></li>
+		    
+		
+		    
+		        <li><a href="https://chandlermays.github.io/2-aboutme.html">About Me</a></li>
+		    
+		
+		    
+		
+		    
+		        <li><a href="https://chandlermays.github.io/devlog.html">Dev Log</a></li>
+		    
+		
+		    
+		
+		    
+		
+		    
+		
+		    
+		
+	</ul>
+	<ul class="actions vertical">
+		<li><a href="#" class="button special fit">See Projects</a></li>
+	</ul>
+</nav>
+ 
+    
+    
+<!-- Main -->
+<div id="main" class="alt">
+
+<!-- One -->
+<section id="one">
+	<div class="inner">
+		<header class="major">
+			<h1>Caledon Milestone 3: Runtime Game Modules</h1>
+		</header>
+		
+		<!-- Video: upload your clip to assets/videos/ and uncomment:
+<video controls muted playsinline style="width:100%"><source src="/assets/videos/FILE.mp4" type="video/mp4"></video>
+-->
+
+<p>For this milestone, I tackled one of the most exciting architectural challenges in custom engine development: runtime game module loading and dynamic component registration.</p>
+
+<p>To make my engine truly generic and lay the groundwork for upcoming tooling, I couldn’t rely on hard-coding game-specific logic or linking game code directly into the core executable.</p>
+
+<h2 id="what-i-built-to-bridge-the-gap">What I built to bridge the gap</h2>
+
+<ul>
+  <li><strong>RAII DynamicLibrary wrapper:</strong> a robust cross-platform utility to safely load and unload dynamic libraries (.dll) and resolve exported symbol addresses.</li>
+  <li><strong>ModuleSubsystem and C-ABI contract:</strong> a clean engine subsystem that enforces deterministic teardown ordering, ensuring game scenes and components are fully destroyed before the module unloads.</li>
+  <li><strong>String-based ComponentRegistry:</strong> replaced rigid compile-time dependencies with an instance-based factory system. Game modules (<code class="language-plaintext highlighter-rouge">PacmanModule</code>) register components like <code class="language-plaintext highlighter-rouge">MovementComponent</code> and <code class="language-plaintext highlighter-rouge">PacmanController</code> by name, allowing the engine and future editor panels to instantiate them dynamically.</li>
+</ul>
+
+<p>To put this architecture to the test, I built an input-driven Pac-Man showcase where game-side controllers and movement components respond fluidly to input maps across the DLL boundary!</p>
+
+<h2 id="next-up-for-milestone-4">Next up for Milestone 4</h2>
+
+<p>Building out the Physics Subsystem! Before diving into editor UI work, I’ll be porting over a 2D physics architecture (<em>RigidBody2D, BoxCollider2D, CircleCollider2D, and collision event handling</em>) to give entities physical presence, handle walls and triggers, and replace basic movement with proper velocities and collision detection.</p>
+
+	</div>
+</section>
+
+</div>
+
+    <!-- Contact -->
+<section id="contact">
+	<div class="inner">
+		<section>
+			<form action="https://formspree.io/chandler.mays.7@gmail.com" method="POST">
+				<div class="field half first">
+					<label for="name">Name</label>
+					<input type="text" name="name" id="name" />
+				</div>
+				<div class="field half">
+					<label for="email">Email</label>
+					<input type="text" name="_replyto" id="email" />
+				</div>
+				<div class="field">
+					<label for="message">Message</label>
+					<textarea name="message" id="message" rows="6"></textarea>
+				</div>
+				<ul class="actions">
+					<li><input type="submit" value="Send Message" class="special" /></li>
+					<li><input type="reset" value="Clear" /></li>
+				</ul>
+			</form>
+		</section>
+		<section class="split">
+			<section>
+				<div class="contact-method">
+					<span class="icon alt fa-envelope"></span>
+					<h3>Email</h3>
+					<a href="mailto:chandler.mays.7@gmail.com">chandler.mays.7@gmail.com</a>
+				</div>
+			</section>
+			<section>
+				<div class="contact-method">
+					<span class="icon alt fa-home"></span>
+					<h3>Address</h3>
+					<span>
+					
+					
+					    Dallas/Fort Worth,
+					
+					
+					    Texas 
+					
+					
+					
+					    United States of America
+					
+					</span>
+				</div>
+			</section>
+		</section>
+	</div>
+</section>
+
+<!-- Footer -->
+	<footer id="footer">
+		<div class="inner">
+			<ul class="icons">
+				
+					
+						<li>
+							<a href="https://github.com/chandlermays" class="icon alt fa-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+								<span class="label">GitHub</span>
+							</a>
+						</li>
+					
+				
+					
+				
+					
+				
+					
+				
+					
+						<li>
+							<a href="https://www.linkedin.com/in/chandler-mays-40385516b/" class="icon alt fa-linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+								<span class="label">LinkedIn</span>
+							</a>
+						</li>
+					
+				
+					
+				
+					
+				
+					
+				
+			</ul>
+			<ul class="copyright">
+				<li>&copy; Chandler Mays Gameplay Programmer</li>
+
+			</ul>
+		</div>
+	</footer>
+
+</div>
+
+<!-- Scripts -->
+	<script src="https://chandlermays.github.io/assets/js/jquery.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/jquery.scrolly.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/jquery.scrollex.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/skel.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/util.js"></script>
+	<!--[if lte IE 8]><script src="https://chandlermays.github.io/assets/js/ie/respond.min.js"></script><![endif]-->
+	<script src="https://chandlermays.github.io/assets/js/main.js"></script>
+
+
+</body>
+
+</html>
