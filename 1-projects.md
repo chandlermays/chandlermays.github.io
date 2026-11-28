@@ -2,7 +2,7 @@
 title: See My Work
 layout: landing
 description: 'View My Projects'
-image: assets/images/pic07.jpg
+image: assets/images/viewmyprojects.jpg
 nav-menu: true
 ---
 
