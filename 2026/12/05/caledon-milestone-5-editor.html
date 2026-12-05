@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!--
+	Forty by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+
+<head>
+	<title>Caledon Milestone 5: The Editor | Chandler Mays</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<!--[if lte IE 8]><script src="/assets/js/ie/html5shiv.js"></script><![endif]-->
+	<link rel="stylesheet" href="/assets/css/main.css" />
+	<!--[if lte IE 9]><link rel="stylesheet" href="/assets/css/ie9.css" /><![endif]-->
+	<!--[if lte IE 8]><link rel="stylesheet" href="/assets/css/ie8.css" /><![endif]-->
+</head>
+
+
+<body>
+
+    <!-- Wrapper -->
+<div id="wrapper">
+
+	<!-- Header -->
+	<header id="header" >
+		<a href="https://chandlermays.github.io//" class="logo"><strong>Chandler Mays</strong> <span>Gameplay Programmer</span></a>
+		<nav>
+			<a href="#menu">Menu</a>
+		</nav>
+	</header>
+
+	<!-- Menu -->
+	<nav id="menu">
+		<ul class="links">
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<li><a href="https://chandlermays.github.io//">Home</a></li>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<li><a href="https://chandlermays.github.io/1-projects.html">See My Work</a></li>
+			
+			
+			
+			<li><a href="https://chandlermays.github.io/2-aboutme.html">About Me</a></li>
+			
+			
+			
+			
+			
+			<li><a href="https://chandlermays.github.io/devlog.html">Dev Log</a></li>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</ul>
+		<ul class="actions vertical">
+			<li><a href="/assets/Chandler_Mays_Resume.pdf" class="button special fit" target="_blank" rel="noopener">Resume</a></li>
+		</ul>
+	</nav>
+ 
+    
+    
+<!-- Main -->
+<div id="main" class="alt">
+
+<!-- One -->
+<section id="one">
+	<div class="inner">
+		<header class="major">
+			<h1>Caledon Milestone 5: The Editor</h1>
+		</header>
+		
+		<!-- Video: upload your clip to assets/videos/ and uncomment:
+<video controls muted playsinline style="width:100%"><source src="/assets/videos/caledon-milestone-5-editor.mp4" type="video/mp4"></video>
+-->
+
+<p>Until now, every Caledon scene was hard-coded in C++. With Milestone 5, Caledon has its own editor, built with Dear ImGui. Scenes are now built visually, saved as data, and run by the game exactly as authored.</p>
+
+<p>In the video, I create a new project from the Project Hub, build a floor and a ball in the editor, give the ball a collider, a rigid body and some bounciness, and press Play.</p>
+
+<h2 id="whats-new">What’s new</h2>
+
+<ul>
+  <li><strong>Project Hub:</strong> create or open projects, with a recent-projects list</li>
+  <li><strong>Hierarchy and Inspector:</strong> create, rename, re-parent and edit objects, with full undo/redo</li>
+  <li><strong>Project panel:</strong> browse, create, rename and delete assets</li>
+  <li><strong>Scene and Game views:</strong> an editor camera with selection, move tools and gizmos, plus a Game view through the scene’s main camera</li>
+  <li><strong>Play mode:</strong> runs a copy of the scene with its own physics world, so Stop always restores the scene exactly as it was</li>
+</ul>
+
+<h2 id="a-few-design-decisions-im-proud-of">A few design decisions I’m proud of</h2>
+
+<ul>
+  <li><strong>Reflection.</strong> Every component describes its own properties once. That single description drives the Inspector, scene saving and Play-mode copies.</li>
+  <li><strong>Stable object IDs instead of raw pointers.</strong> Undo/redo, selection and Play mode all keep working when objects are deleted and recreated.</li>
+  <li><strong>Scenes are human-readable JSON.</strong> They diff cleanly in Git.</li>
+</ul>
+
+<p>The physics demo scenes from Milestone 4 were rebuilt entirely in the editor, and the hard-coded sandbox is gone. Caledon now plays only what’s authored in the editor.</p>
+
+<h2 id="next-up">Next up</h2>
+
+<p>I’m switching back to PolyQuest for its Milestone 2: a combat and controls redesign. I’m fully replacing click-to-move with action combat: a third-person camera, WASD movement, Tab targeting, a dodge roll with endurance, and fighting on the move.</p>
+
+	</div>
+</section>
+
+</div>
+
+    <!-- Contact -->
+<section id="contact">
+	<div class="inner">
+		<section>
+			<form action="https://formspree.io/chandler.mays.7@gmail.com" method="POST">
+				<div class="field half first">
+					<label for="name">Name</label>
+					<input type="text" name="name" id="name" />
+				</div>
+				<div class="field half">
+					<label for="email">Email</label>
+					<input type="text" name="_replyto" id="email" />
+				</div>
+				<div class="field">
+					<label for="message">Message</label>
+					<textarea name="message" id="message" rows="6"></textarea>
+				</div>
+				<ul class="actions">
+					<li><input type="submit" value="Send Message" class="special" /></li>
+					<li><input type="reset" value="Clear" /></li>
+				</ul>
+			</form>
+		</section>
+		<section class="split">
+			<section>
+				<div class="contact-method">
+					<span class="icon alt fa-envelope"></span>
+					<h3>Email</h3>
+					<a href="mailto:chandler.mays.7@gmail.com">chandler.mays.7@gmail.com</a>
+				</div>
+			</section>
+			<section>
+				<div class="contact-method">
+					<span class="icon alt fa-home"></span>
+					<h3>Address</h3>
+					<span>
+					
+					
+					    Dallas/Fort Worth,
+					
+					
+					    Texas 
+					
+					
+					
+					    United States of America
+					
+					</span>
+				</div>
+			</section>
+		</section>
+	</div>
+</section>
+
+<!-- Footer -->
+	<footer id="footer">
+		<div class="inner">
+			<ul class="icons">
+				
+					
+						<li>
+							<a href="https://github.com/chandlermays" class="icon alt fa-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+								<span class="label">GitHub</span>
+							</a>
+						</li>
+					
+				
+					
+				
+					
+				
+					
+				
+					
+						<li>
+							<a href="https://www.linkedin.com/in/chandler-mays-40385516b/" class="icon alt fa-linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+								<span class="label">LinkedIn</span>
+							</a>
+						</li>
+					
+				
+					
+				
+					
+				
+					
+				
+			</ul>
+			<ul class="copyright">
+				<li>&copy; Chandler Mays Gameplay Programmer</li>
+
+			</ul>
+		</div>
+	</footer>
+
+</div>
+
+<!-- Scripts -->
+	<script src="https://chandlermays.github.io/assets/js/jquery.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/jquery.scrolly.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/jquery.scrollex.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/skel.min.js"></script>
+	<script src="https://chandlermays.github.io/assets/js/util.js"></script>
+	<!--[if lte IE 8]><script src="https://chandlermays.github.io/assets/js/ie/respond.min.js"></script><![endif]-->
+	<script src="https://chandlermays.github.io/assets/js/main.js"></script>
+
+
+</body>
+
+</html>
