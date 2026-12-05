@@ -2,12 +2,10 @@
 layout: post
 title: Caledon Engine
 description: A custom 2D game engine in C++20
-image: assets/images/cpp-icon.jpg
+image: assets/images/caledon.jpg
 nav-menu: false
 show_tile: false
 ---
-
-<!-- Swap cpp-icon.jpg above for a capture of the physics sandbox, e.g. "The Stack" -->
 
 **C++20 · SDL3 · Dear ImGui · Solo developer**
 
