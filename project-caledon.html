@@ -124,11 +124,17 @@
   <li>Capsule and edge colliders, plus collide-and-slide movement</li>
 </ol>
 
-<p>A built-in sandbox shows it working: top-down movement against walls, gravity, bouncing with energy loss, a ball rolling down a ramp, and a heavy ball knocking over a pyramid of boxes.</p>
+<p>A set of demo scenes shows it working: top-down movement against walls, gravity, bouncing with energy loss, a ball rolling down a ramp, and a heavy ball knocking over a pyramid of boxes.</p>
+
+<h2 id="the-editor">The editor</h2>
+
+<p>Caledon has its own editor, built with Dear ImGui and modeled on Unity’s layout. A Project Hub creates and opens projects. The Hierarchy, Inspector and Project panels edit scenes and assets, with full undo/redo. A Scene view with gizmos sits alongside a Game view that renders through the scene’s main camera. Play runs an isolated copy of the scene with its own physics world, so Stop always restores the scene as it was.</p>
+
+<p>Underneath, each component describes its properties once, and that single description drives the Inspector, scene saving and Play mode. Objects are referenced by stable IDs rather than pointers, and scenes are saved as human-readable JSON. The game itself now plays only scenes authored in the editor.</p>
 
 <h2 id="whats-next">What’s next</h2>
 
-<p>The current milestone is the editor: a Dear ImGui interface modeled on Unity’s, with a Project Hub, Hierarchy, Inspector, Project and Viewport panels, Play/Stop inside the editor, and scenes saved as JSON. After that, the first game built on Caledon is a PacMan-style game.</p>
+<p>Milestone 6, Gameplay Foundations: an automated test suite, script lifecycle callbacks, textures, object references and prefabs. Together they lead to the first game built on Caledon, a PacMan-style game.</p>
 
 <p>Each milestone is written up in my <a href="https://www.linkedin.com/in/chandler-mays-40385516b/">LinkedIn dev log</a>.</p>
 
@@ -137,6 +143,8 @@
 <ul>
 
 	<li><a href="/2026/12/05/caledon-milestone-5-editor.html">Caledon Milestone 5: The Editor</a> · <em>December 5, 2026</em></li>
+
+	<li><a href="/2026/12/03/caledon-milestone-5-editor.html">Caledon Milestone 5: The Editor</a> · <em>December 3, 2026</em></li>
 
 	<li><a href="/2026/11/08/caledon-milestone-4-physics.html">Caledon Milestone 4: 2D Physics</a> · <em>November 8, 2026</em></li>
 
