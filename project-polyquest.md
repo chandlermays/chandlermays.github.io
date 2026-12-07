@@ -2,12 +2,10 @@
 layout: post
 title: PolyQuest
 description: A narrative-first action RPG in Unity
-image: assets/images/pic08.jpg
+image: assets/images/polyquest.jpg
 nav-menu: false
 show_tile: false
 ---
-
-<!-- Replace pic08.jpg above with a gameplay screenshot, and add a GIF below if you have one -->
 
 **Unity 6 · C# · Solo developer · Targeting Steam**
 

@@ -2,12 +2,10 @@
 layout: post
 title: The Legend of Zelda (NES) Remake
 description: A team course project in Unity 6
-image: assets/images/unity-icon.jpg
+image: assets/images/zelda.jpg
 nav-menu: false
 show_tile: false
 ---
-
-<!-- Swap unity-icon.jpg above for a gameplay screenshot once the project is running again -->
 
 **Unity 6 · C# · Team of 3 · Course project, Academy of Art University**
 
