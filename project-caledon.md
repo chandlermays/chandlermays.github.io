@@ -34,11 +34,17 @@ I built a 2D rigid-body physics system in dependency-ordered stages, verifying e
 5. An iterative contact solver with restitution, friction, material combine modes and sleeping
 6. Capsule and edge colliders, plus collide-and-slide movement
 
-A built-in sandbox shows it working: top-down movement against walls, gravity, bouncing with energy loss, a ball rolling down a ramp, and a heavy ball knocking over a pyramid of boxes.
+A set of demo scenes shows it working: top-down movement against walls, gravity, bouncing with energy loss, a ball rolling down a ramp, and a heavy ball knocking over a pyramid of boxes.
+
+## The editor
+
+Caledon has its own editor, built with Dear ImGui and modeled on Unity's layout. A Project Hub creates and opens projects. The Hierarchy, Inspector and Project panels edit scenes and assets, with full undo/redo. A Scene view with gizmos sits alongside a Game view that renders through the scene's main camera. Play runs an isolated copy of the scene with its own physics world, so Stop always restores the scene as it was.
+
+Underneath, each component describes its properties once, and that single description drives the Inspector, scene saving and Play mode. Objects are referenced by stable IDs rather than pointers, and scenes are saved as human-readable JSON. The game itself now plays only scenes authored in the editor.
 
 ## What's next
 
-The current milestone is the editor: a Dear ImGui interface modeled on Unity's, with a Project Hub, Hierarchy, Inspector, Project and Viewport panels, Play/Stop inside the editor, and scenes saved as JSON. After that, the first game built on Caledon is a PacMan-style game.
+Milestone 6, Gameplay Foundations: an automated test suite, script lifecycle callbacks, textures, object references and prefabs. Together they lead to the first game built on Caledon, a PacMan-style game.
 
 Each milestone is written up in my [LinkedIn dev log](https://www.linkedin.com/in/chandler-mays-40385516b/).
 
